@@ -323,6 +323,7 @@ function _fapApplyPerms(perms){
   S.access={base:perms.base||false,limp:perms.limp||false,leg:perms.leg||false,form:perms.form||false,perf:perms.perf||false,full:false,admin:false};
   var el=document.getElementById('fap-login');if(el)el.remove();
   var ap=document.getElementById('app');if(ap)ap.removeAttribute('hidden');
+  if(new URLSearchParams(location.search).get('view')==='exclusiva'&&S.access.form)S.view='exclusiva';
   render();
   var standalone=window.matchMedia('(display-mode:standalone)').matches||navigator.standalone;
   if(!standalone&&!localStorage.getItem('fap_inst_shown')){setTimeout(openInst,1500);localStorage.setItem('fap_inst_shown','1');}
@@ -1270,6 +1271,7 @@ window.addEventListener('appinstalled',()=>{dP=null;});
 
 function init(){
   S.access=parseAccess();
+  if(new URLSearchParams(location.search).get('view')==='exclusiva'&&S.access.form)S.view='exclusiva';
   setTimeout(function(){
     var sp=document.getElementById('splash'),ap=document.getElementById('app');
     if(sp){sp.style.opacity='0';sp.style.transition='opacity .5s';}
