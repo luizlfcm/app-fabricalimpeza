@@ -204,6 +204,27 @@ table.gt tr:hover td{background:var(--ch);}
 .gm{color:var(--mut);}
 .gp{color:var(--acl);font-weight:600;white-space:nowrap;}
 /* SUPPLIERS */
+
+/* CENTRAL DE FORNECEDORES V2 */
+.sup-intro{margin:12px 16px;padding:18px;border:1px solid var(--brd);border-radius:18px;background:var(--card);line-height:1.55}
+.sup-intro h2{font-size:21px;margin:0 0 5px;letter-spacing:-.5px}.sup-intro p{margin:0;font-size:13px;color:var(--mut)}
+.sup-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:15px}
+.sup-stats div{border:1px solid var(--brd);border-radius:12px;padding:10px 5px;text-align:center}
+.sup-stats strong{display:block;color:var(--acl);font-size:22px;line-height:1.2}.sup-stats span{font-size:10px;color:var(--mut)}
+.sup-controls{margin:14px 16px;display:grid;gap:10px}.sup-controls input,.sup-controls select{width:100%;min-width:0;background:var(--card);color:inherit;border:1px solid var(--brd);border-radius:12px;padding:12px;font:inherit;font-size:14px;min-height:46px}
+.sup-selects{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sup-controls label{display:grid;gap:5px;font-size:12px;color:var(--mut)}
+.sup-count{font-size:12px;color:var(--mut);margin:8px 16px}.sup-grid{display:grid;gap:10px;margin:0 16px 14px}
+.sup-card{padding:15px;background:var(--card);border:1px solid var(--brd);border-radius:16px;overflow-wrap:anywhere}
+.sup-card h3{font-size:15px;line-height:1.3;margin:8px 0 5px}.sup-card p{font-size:13px;line-height:1.5;margin:8px 0;color:var(--mut)}
+.sup-meta{font-size:12px;color:var(--mut)}.sup-pill{display:inline-block;font-size:10px;font-weight:700;padding:4px 7px;border:1px solid var(--brd);border-radius:8px;color:var(--acl)}
+.sup-source{font-size:11px;color:var(--mut);margin:8px 0}.sup-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.sup-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid var(--brd);border-radius:10px;text-decoration:none;font-weight:700;color:var(--acl);font-size:12px;flex:1 1 100px}
+.sup-note{margin:12px 16px 18px;padding:14px;border:1px solid var(--brd);border-radius:14px;background:var(--card);font-size:12px;line-height:1.6;color:var(--mut)}
+.sup-note summary{font-size:13px;font-weight:700;color:var(--acl);cursor:pointer}.sup-note p{margin:9px 0 0}
+.sup-region{font-size:14px;font-weight:750;letter-spacing:.2px;margin:18px 16px 8px;color:var(--acl)}.sup-group[hidden],.sup-card[hidden]{display:none!important}
+@media(min-width:620px){.sup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.sup-selects{grid-template-columns:1fr}}
+
 .sr{padding:10px 16px 4px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);}
 .sc{margin:0 16px 7px;background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:12px;}
 .sn{font-size:13px;font-weight:700;margin-bottom:2px;}
@@ -585,7 +606,7 @@ function rHome(){
 
   const utils=`
   <div class="uc" data-action="go" data-v="gloss"><div class="uc-icon">📚</div><div class="uc-name">Glossário</div><div class="uc-sub">${GL.length} insumos com preço</div></div>
-  <div class="uc" data-action="go" data-v="supp"><div class="uc-icon">📍</div><div class="uc-name">Fornecedores</div><div class="uc-sub">Nacional + Online</div></div>`;
+  <div class="uc" data-action="go" data-v="supp"><div class="uc-icon">📍</div><div class="uc-name">Fornecedores</div><div class="uc-sub">Insumos e embalagens</div></div>`;
 
   const bons=BO.map(b=>`<a href="${b.url}" target="_blank" class="bc"><div class="bic">${b.icon}</div><div class="bn">${b.name}</div><div class="bd">${b.desc}</div><span class="bl">Acessar →</span></a>`).join('');
 
@@ -1094,17 +1115,81 @@ function rGloss(){
 }
 
 // ── SUPPLIERS ─────────────────────────────────────────────────────
-function rSupp(){
-  let h=`<div class="sah"><div class="bb" data-action="go" data-v="home">‹</div><div class="sat"><div class="sat-icon">📍</div><div class="sat-name">Fornecedores</div><div class="sat-sub">Nacional + Marketplaces + Online</div></div></div>`;
-  for(const[r,s] of Object.entries(SU)){
-    h+=`<div class="sr">${r}</div>`;
-    for(const[n,c,co] of s)h+=`<div class="sc"><div class="sn">${n}</div><div class="sct">📍 ${c}</div><div class="sco">${co}</div></div>`;
-  }
-  return h;
+
+const SUP_NEW = [["Sudeste","Matérias-primas","YAS Comercial","São Paulo - SP","Tensoativos, bases para amaciantes, espessantes e insumos para saneantes.","https://yascomercial.com.br/domissanitarios/"],["Sudeste","Matérias-primas","Steinpher","Guarulhos - SP","Insumos para saneantes e silicones; distribuição industrial.","https://steinpher.com.br/"],["Sudeste","Matérias-primas","PQA — Produtos Químicos Aracruz","Rio de Janeiro - RJ","Distribuição química para higiene e limpeza; consulte condições industriais e unidade local.","https://www.pqa.com.br/contato.php"],["Sudeste","Matérias-primas","Diprol Química","Jacareí - SP","Matérias-primas e soluções para limpeza, incluindo segmento automotivo; consulte catálogo.","https://diprol.com.br/quem-somos/"],["Nordeste","Matérias-primas","Valença Química","Recife - PE","Matérias-primas, essências, embalagens e linha automotiva/domissanitária.","https://valencaquimica.com.br/sobre-o-grupo/"],["Nordeste","Matérias-primas","HBO Química","Fortaleza - CE","Essências e matérias-primas para limpeza, cosméticos e perfumaria.","https://www.hbquimica.com.br/"],["Nordeste","Matérias-primas","Codossal Química","Recife - PE","Produtos químicos, essências, corantes e silicones para fabricação.","https://loja.codossal.com.br/quem-somos/","CODOSSAL QUÍMICA"],["Sul","Matérias-primas","Quimidrol","Joinville - SC","Insumos químicos com venda a granel ou fracionada; consulte atendimento.","https://www.quimidrol.com.br/quimidrol-insumos-quimicos/","QUIMIDROL"],["Sul","Matérias-primas","Cloroquímica","Curitiba - PR","Loja de produtos químicos e insumos; consulte condições de transporte.","https://www.cloroquimica.com.br/loja-fisica","CLOROQUÍMICA"],["Centro-Oeste","Matérias-primas","Centro Oeste Produtos Químicos","Aparecida de Goiânia - GO","Distribuição de matérias-primas químicas; estoque regional.","https://www.centrooestenegocios.com.br/"],["Centro-Oeste","Matérias-primas","Capital Química","Goiás - GO","Tensoativos, espessantes e insumos para formulações de limpeza.","https://www.capitalquimica.com/"],["Norte","Matérias-primas","AM Química","Manaus - AM","Distribuição de produtos químicos e linha de limpeza; consulte disponibilidade de insumos.","https://amquimica.com.br/","AM QUÍMICA"],["Sudeste","Embalagens PET e PEAD","Gelpet","Rio de Janeiro - RJ","Frascos PET para higiene e limpeza; consulte 500 ml, 1 L e tampas.","https://gelpet.com.br/"],["Sudeste","Embalagens PET e PEAD","Masilplast","Itatiba - SP","Frascos e garrafas PET; catálogo inclui 500 ml e 1 L.","https://www.masilplast.com.br/"],["Sudeste","Embalagens PET e PEAD","Wilson Pack","São Paulo - SP","Frascos PET para saneantes, limpeza e cosméticos.","https://www.wilsonpack.com.br/"],["Sudeste","Embalagens PET e PEAD","Termosopro","Diadema - SP","Frasco detergente PET 500 ml com tampa; linha de embalagens para limpeza.","https://termosopro.com.br/produto/frasco-detergente-500ml-m052/"],["Sudeste","Embalagens PET e PEAD","Nakaplas","Campinas - SP","Frascos PET 500 ml e 1 L; opções PEAD.","https://nakaplas.com.br/produtos.html"],["Sudeste","Embalagens PET e PEAD","Interpet","São Paulo - SP","Frascos PET e PEAD; quadrados de 250 ml, 500 ml e 1 L.","https://interpetembalagens.com.br/franscos_pet_linha_quadrada.html"],["Sudeste","Embalagens PET e PEAD","Citronela Embalagens","Belo Horizonte - MG","Frascos, garrafas, galões e tampas para limpeza.","https://www.citronelaembalagens.com.br/limpeza"],["Sudeste","Embalagens PET e PEAD","Plasvidros","Contagem - MG","Atacado e varejo de frascos, garrafas PET e bombonas; consulte envio.","https://www.plasvidros.com.br/pagina/quem-somos-plasvidros-embalagens-contagem-mg.html"],["Sudeste","Embalagens PET e PEAD","Arbra Plásticos","Belo Horizonte - MG","Frascos para multiuso e embalagens plásticas; consulte resina e capacidade.","https://arbraplasticos.com.br/"],["Sudeste","Embalagens PET e PEAD","Velaplast","Lorena - SP","PEAD: frascos 250 ml a 1 L e bombonas 3, 5, 10, 20 e 25 L.","https://velaplast.com.br/"],["Sul","Embalagens PET e PEAD","Macpet","Curitiba - PR","Frascos PET para saneantes; catálogo com modelos de 500 ml.","https://macpet.com.br/pt/embalagens-pet-para-saneantes"],["Sul","Embalagens PET e PEAD","Infrapet","Apucarana - PR","Garrafas e frascos PET para detergentes, amaciantes e desinfetantes; linha de 1 L.","https://infrapet.com.br/"],["Sul","Embalagens PET e PEAD","Incapack","Curitiba - PR","Embalagens PET e polietileno; fabricação própria e entrega nacional informada.","https://www.incapack.com.br/"],["Sul","Embalagens PET e PEAD","Frasco Sul","Guaramirim - SC","Fabricação de frascos PET; consulte catálogo, tampas e pedido mínimo.","https://frascosul.com.br/pt_BR/empresa/"],["Sul","Embalagens PET e PEAD","JJP Plásticos","Curitiba - PR","Frascos de PET e polietileno para produtos de limpeza; referência no guia ABRE.","https://www.abre.org.br/fornecedores/jjp-plasticos/"],["Nordeste","Embalagens PET e PEAD","Yplastic","Fortaleza - CE","Garrafas 500 ml, 1 L e galões; confirme compatibilidade com o produto.","https://yplastic.com.br/produtos-embalagens-plasticas/"],["Nordeste","Embalagens PET e PEAD","Engeplast Embalagens","Fortaleza - CE","Fabricação de embalagens PET; consulte modelos para saneantes.","https://www.engeplastembalagens.com.br/site/home"],["Nordeste","Embalagens PET e PEAD","Multilimpo","Fortaleza - CE","Loja com garrafa PET de 500 ml no catálogo; confirme tampa e uso.","https://multilimpo.ola.click/embalagens"],["Centro-Oeste","Embalagens PET e PEAD","Barreto Pet","Goiânia - GO","Garrafas PET 500 ml com tampa e lacre; foco também no segmento automotivo.","https://www.barretopet.com.br/"],["Centro-Oeste","Embalagens PET e PEAD","PSR Embalagens","Brasília - DF","Distribuidora no CEASA; garrafas e embalagens, consultar PET 500 ml/1 L para saneantes.","https://www.psrembalagens.com.br/"],["Norte","Embalagens PET e PEAD","GPN Embalagens","Manaus - AM","Atacado e varejo de embalagens; consultar disponibilidade de frascos PET e tampas para saneantes.","https://gpnembalagens.com.br/sobre"],["Norte","Embalagens PET e PEAD","Comercial dos Plásticos","Belém e Ananindeua - PA","Distribuidora regional; consultar frascos PET, 500 ml, 1 L e tampas.","https://dosplasticos.com.br/fale-conosco/"],["Norte","Embalagens PET e PEAD","Amazonpet","Castanhal - PA","Fabricante cadastrado de embalagens plásticas; consultar modelos, resina e quantidades. Fonte: guia empresarial.","https://www.solutudo.com.br/empresas/pa/castanhal/busca?mais_buscadas=1&pagina=1&q=lojas+de+embalagens"]];
+const SUP_REGIONS=['Sudeste','Sul','Nordeste','Centro-Oeste','Norte','Online'];
+function supNorm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function supEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function supData(){
+ const records=SUP_NEW.map(([region,type,name,city,desc,url,old])=>({region,type,name,city,desc,url,old,research:true}));
+ const reviewed=new Set(records.filter(x=>x.old).map(x=>supNorm(x.old)));
+ const seen=new Set(reviewed);
+ const marketplaces=[], legacy=[];
+ for(const [group,rows] of Object.entries(SU)){
+   if(group.includes('Como buscar'))continue;
+   for(const [name,city,contact] of rows){
+     const key=supNorm(name);if(seen.has(key))continue;seen.add(key);
+     if(group.includes('Marketplaces')){
+       const host=contact.match(/(?:mercadolivre\.com\.br|shopee\.com\.br|amazon\.com\.br|aliexpress\.com)/i);
+       marketplaces.push({region:'Online',type:'Lojas online',name,city,desc:'Marketplace; confira vendedor, nota fiscal, especificação e frete.',url:host?'https://'+host[0]:'',research:false,market:true});
+       continue;
+     }
+     const uf=(city.match(/-([A-Z]{2})\b/)||[])[1];
+     const region=({SP:'Sudeste',RJ:'Sudeste',MG:'Sudeste',ES:'Sudeste',PR:'Sul',SC:'Sul',RS:'Sul',PE:'Nordeste',PB:'Nordeste',AL:'Nordeste',MA:'Nordeste',BA:'Nordeste',CE:'Nordeste',RN:'Nordeste',PI:'Nordeste',SE:'Nordeste',DF:'Centro-Oeste',GO:'Centro-Oeste',MS:'Centro-Oeste',MT:'Centro-Oeste',AM:'Norte',PA:'Norte',TO:'Norte',RR:'Norte',RO:'Norte',AC:'Norte',AP:'Norte'})[uf]||SUP_REGIONS.find(r=>group.includes(r))||'Online';
+     legacy.push({region,type:'Contatos anteriores',name,city,desc:contact,research:false});
+   }
+ }
+ return [...records,...legacy,...marketplaces];
 }
+function supCard(x){
+ const title=supEsc(x.name), region=supEsc(x.region), city=supEsc(x.city), desc=supEsc(x.desc);
+ const type=supEsc(x.type);
+ const source=x.research?'Referência localizada online · 05/12/2026 · confirme estoque e condições':x.market?'Marketplace · verifique o vendedor':'Cadastro anterior · contato e catálogo a confirmar';
+ const link=x.url?'<a href="'+supEsc(x.url)+'" target="_blank" rel="noopener noreferrer">'+(x.market?'Abrir loja':'Consultar catálogo / contato')+' ↗</a>':'';
+ const phones=!x.research&&!x.market?[...x.desc.matchAll(/\b(?:\(\d{2}\)\s*\d{4,5}-\d{4}|0800-\d{3}-\d{4})\b/g)].map(m=>m[0]):[];
+ const wa=!x.research&&!x.market?x.desc.match(/WA:\s*(\(\d{2}\)\s*9\d{4}-\d{4})/):null;
+ const tel=phones.length?'<a href="tel:'+phones[0].replace(/\D/g,'')+'">Ligar</a>':'';
+ const zap=wa?'<a href="https://wa.me/55'+wa[1].replace(/\D/g,'')+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':'';
+ const hay=supNorm([x.name,x.city,x.region,x.type,x.desc].join(' ')).replace(/\b500\s*ml\b/g,'500ml 500 ml').replace(/\b1\s*l\b/g,'1l 1 litro');
+ return '<article class="sup-card" data-sup-type="'+type+'" data-sup-research="'+(x.research?'1':'0')+'" data-sup-search="'+supEsc(hay)+'"><span class="sup-pill">'+type+'</span><h3>'+title+'</h3><div class="sup-meta">📍 '+city+' · '+region+'</div><p>'+desc+'</p><div class="sup-source">'+source+'</div>'+(link||tel||zap?'<div class="sup-actions">'+link+tel+zap+'</div>':'')+'</article>';
+}
+function rSupp(){
+ const records=supData();
+ const count=records.filter(x=>x.research).length, packs=records.filter(x=>x.type==='Embalagens PET e PEAD').length;
+ let h='<div class="sah"><div class="bb" data-action="go" data-v="home">‹</div><div class="sat"><div class="sat-icon">📦</div><div class="sat-name">Central de Fornecedores</div><div class="sat-sub">Insumos, embalagens e compras por região</div></div></div>';
+ h+='<div class="sup-intro"><h2>Compre melhor. Produza com confiança.</h2><p>Compare fornecedores perto de você e encontre embalagens para sua linha de produtos.</p><div class="sup-stats"><div><strong>'+records.length+'</strong><span>Referências</span></div><div><strong>'+packs+'</strong><span>Embalagens</span></div><div><strong>5</strong><span>Regiões</span></div></div></div>';
+ h+='<div class="sup-controls"><label>Buscar por nome, cidade ou produto<input id="supSearch" type="search" placeholder="Ex.: 500 ml, PET, Recife, silicone" autocomplete="off"></label><div class="sup-selects"><label>Região<select id="supRegion"><option value="">Todas as regiões</option>'+SUP_REGIONS.map(r=>'<option>'+supEsc(r)+'</option>').join('')+'</select></label><label>Categoria<select id="supType"><option value="">Todas</option>'+['Matérias-primas','Embalagens PET e PEAD','Lojas online','Contatos anteriores'].map(t=>'<option>'+supEsc(t)+'</option>').join('')+'</select></label></div><label style="display:flex;align-items:center;gap:8px"><input id="supChecked" type="checkbox" style="width:19px;min-height:19px;accent-color:var(--acc)"> Apenas referências pesquisadas ('+count+')</label></div>';
+ h+='<details class="sup-note"><summary>Como escolher a embalagem certa?</summary><p><b>500 ml e 1 litro:</b> compare frascos novos, tampas, lacres e válvulas; solicite amostras. Para produtos químicos, não presuma que PET, PEAD, tampas e vedações sejam compatíveis. Confirme com o fabricante da embalagem e valide a formulação, vedação, armazenamento e transporte. Não reutilize recipientes de bebidas para saneantes.</p><p><b>Antes de comprar:</b> consulte quantidade mínima, frete, NF, FDS dos insumos e condições comerciais. As referências são informativas, sem certificação ou garantia comercial pela Luveris.</p></details>';
+ h+='<div class="sup-count" id="supCount" role="status" aria-live="polite">'+records.length+' referências encontradas</div><div id="supResults">';
+ for(const region of SUP_REGIONS){
+   const items=records.filter(x=>x.region===region).sort((a,b)=>Number(b.research)-Number(a.research)||a.type.localeCompare(b.type)||a.name.localeCompare(b.name));
+   if(items.length)h+='<section class="sup-group" data-sup-region="'+supEsc(region)+'"><h2 class="sup-region">'+supEsc(region)+'</h2><div class="sup-grid">'+items.map(supCard).join('')+'</div></section>';
+ }
+ h+='</div><div id="supEmpty" class="sup-note" hidden>Nenhum resultado. Tente outro termo ou altere os filtros.</div>';
+ h+='<details class="sup-note"><summary>Dicas para comprar insumos e embalagens</summary><p>Busque pelo nome técnico, concentração, grau e volume indicado na fórmula. Para embalagens, confira material, capacidade, diâmetro do bocal, tampa e vedação. Compare o custo por unidade com frete e solicite nota fiscal.</p></details>';
+ return h;
+}
+function bindSup(){
+ const search=document.getElementById('supSearch'), region=document.getElementById('supRegion'), type=document.getElementById('supType'), checked=document.getElementById('supChecked');
+ if(!search||search._supBound)return;search._supBound=true;
+ const filter=()=>{
+   const query=supNorm(search.value).replace(/\b500\s*ml\b/g,'500ml').replace(/\b1\s*litro\b/g,'1l').split(/\s+/).filter(Boolean);let total=0;
+   document.querySelectorAll('.sup-group').forEach(group=>{
+     let found=0;group.querySelectorAll('.sup-card').forEach(card=>{
+       const show=(!region.value||group.dataset.supRegion===region.value)&&(!type.value||card.dataset.supType===type.value)&&(!checked.checked||card.dataset.supResearch==='1')&&query.every(t=>card.dataset.supSearch.includes(t));
+       card.hidden=!show;if(show)found++;
+     });group.hidden=!found;total+=found;
+   });
+   document.getElementById('supCount').textContent=total+' '+(total===1?'referência encontrada':'referências encontradas');
+   document.getElementById('supEmpty').hidden=total!==0;
+ };
+ search.addEventListener('input',filter);[region,type,checked].forEach(el=>el.addEventListener('change',filter));filter();
+}
+
 
 // ── EVENT BINDING ──────────────────────────────────────────────────
 function bindCommon(){
+  bindSup();
   document.querySelectorAll('[data-action]').forEach(el=>{
     // Avoid double-binding
     if(el._bound)return;
