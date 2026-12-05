@@ -391,7 +391,7 @@ function _fapBgRefresh(){
   var email=localStorage.getItem('fap_email');
   if(!email||S.access.admin)return;
   fetch('/api/login?email='+encodeURIComponent(email),{cache:'no-store'})
-    .then(function(r){return r.json();})
+    .then(function(r){if(!r.ok)throw Error('Falha temporária de conexão');return r.json();})
     .then(function(d){
       if(d.success){
         localStorage.setItem('fap_perms',JSON.stringify(d.permissions));

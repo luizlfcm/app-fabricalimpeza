@@ -59,12 +59,12 @@ function cost(){return pageHead("Custo do lote","Informe seus custos reais. Não
 function journal(){const records=get("journal",[]);return pageHead("Caderno de produção","Anotações privadas neste navegador. Não são laudos técnicos.")+'<div class="fdl-list"><form id="fdl-journal" class="fdl-panel fdl-form"><label>Produto ou lote<input name="name" maxlength="120" required></label><label>Observações<textarea name="note" rows="4" maxlength="2000" required></textarea></label><button class="fdl-primary" type="submit">Salvar anotação</button><p class="fdl-note">As anotações ficam neste aparelho e não são sincronizadas.</p></form>'+records.map((r,i)=>'<article class="fdl-panel"><span class="fdl-tag">'+esc(r.date)+'</span><h3>'+esc(r.name)+'</h3><p class="fdl-pre">'+esc(r.note)+'</p>'+btn("Excluir","journal-delete",'data-index="'+i+'"')+'</article>').join("")+'</div>'}
 function shopping(){const items=get("shopping",[]);return pageHead("Lista de compras","Organize os insumos; confirme especificações antes de adquirir.")+'<div class="fdl-list"><form id="fdl-shopping" class="fdl-panel fdl-form"><label>Adicionar item<input name="item" maxlength="200" required></label><button class="fdl-primary">Adicionar</button></form>'+items.map((x,i)=>'<div class="fdl-panel fdl-shopping-row"><label><input type="checkbox" data-fdl-check="shopping" data-index="'+i+'" '+(x.done?"checked":"")+'> '+esc(x.name)+'</label>'+btn("Remover","shopping-delete",'data-index="'+i+'"')+'</div>').join("")+'</div>'}
 function toolPage(){return pageHead("Ferramentas e bônus","Tudo para consultar, organizar e administrar seu negócio.")+tools()}
-const oldRender=render,oldForm=rForm,oldGo=go,oldLegal=rLegal,oldCap=rLegalCap,oldLocked=rLocked,oldBg=_fapBgRefresh;
-rHome=home;rSearchShell=searchShell;bindSearch=bindSearch2;doSearch=search;rFavs=saved;
+const oldRender=render,oldForm=rForm,oldGo=go,oldLegal=rLegal,oldCap=rLegalCap,oldLocked=rLocked,oldSupp=rSupp;
+rSupp=function(){return oldSupp().replace("</div></div></div>","</div></div></div>")+'<div class="fdl-list"><p class="fdl-note">Confirme disponibilidade, preços e especificações diretamente com os fornecedores.</p></div>'};rHome=home;rSearchShell=searchShell;bindSearch=bindSearch2;doSearch=search;rFavs=saved;
 rForm=function(db,id,backView,backCat,parentView){
  const p=products.find(x=>x.view===parentView),f=db.find(x=>x.id===id);
  if(!p||!f)return home();
- if(!canRead(p,f)){if(p.key==="base")return oldForm(db,id,backView,backCat,parentView);return oldLocked(p.icon,p.name,CHECKOUT_URLS[p.key],"R$ "+p.price,p.key)}
+ if(!canRead(p,f)){if(p.key==="base"&&S.preview)return oldForm(db,id,backView,backCat,parentView);return oldLocked(p.icon,p.name,CHECKOUT_URLS[p.key],"R$ "+p.price,p.key)}
  const history=get("recent",[]);put("recent",[id,...history.filter(x=>x!==id)].slice(0,20));
  return oldForm(db,id,backView,backCat,parentView);
 };
@@ -95,6 +95,8 @@ function enhance(){
  }
  }
  }
+ if(S.view==="supp"){const field=document.createElement("div");field.className="fdl-search";field.innerHTML='<label for="fdl-sup">Filtrar fornecedores</label><input id="fdl-sup" type="search" placeholder="Nome, região ou insumo">';root.querySelector(".sah")?.after(field);const inp=field.querySelector("input");inp.addEventListener("input",()=>{const q=norm(inp.value);let region="";root.querySelectorAll(".sr,.sc").forEach(el=>{if(el.classList.contains("sr")){region=el.textContent;el.hidden=!!q&&!norm(region).includes(q)}else{el.hidden=!!q&&!norm(region+" "+el.textContent).includes(q)}})})}
+ if(S.view==="legal"&&access("leg")){const complete=get("legal",[]);root.querySelectorAll("[data-action=leg-cap]").forEach(el=>{if(complete.includes(el.dataset.id)){const label=document.createElement("span");label.className="fdl-tag";label.textContent="✓ Concluído";el.querySelector(".lg-body")?.append(label)}})}
  if(S.view==="legal-cap"&&access("leg")){const cap=LG.find(x=>x.id===S.legCap)||LG[0];const c=get("legal",[]);const el=document.createElement("div");el.className="fdl-list";el.innerHTML=btn(c.includes(cap.id)?"✓ Capítulo concluído · desmarcar":"Marcar capítulo como concluído","legal-done",'data-id="'+esc(cap.id)+'"',"fdl-primary")+btn("Voltar aos capítulos","legal");root.append(el)}
  if(S.view==="exclusiva"&&access("form")){const el=root.querySelector(".ex-box");if(el)el.classList.add("fdl-exclusive-intro")}
  root.querySelectorAll("[data-action]").forEach(el=>{if(!/^(BUTTON|A|INPUT)$/.test(el.tagName)){el.tabIndex=0;el.setAttribute("role","button");el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}})}});
