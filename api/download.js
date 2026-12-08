@@ -10,7 +10,7 @@ import path from 'path';
 const FILES = {
   base: { file: 'fabrica-limpeza.pdf', name: 'Fabrica-da-Limpeza-200-Formulas.pdf' },
   limp: { file: 'ouro-automotivo.pdf', name: 'Ouro-Automotivo-30-Formulas.pdf' },
-  leg: { file: 'guia-legalizacao.pdf', name: 'Guia-de-Legalizacao.pdf' },
+  leg: { file: 'guia-legalizacao.pdf', name: "Guia-de-Legalizacao-Fabrica-da-Limpeza-2026-2027.pdf" },
   perf: { file: 'perfumes-casa-rico.pdf', name: 'Perfumes-Casa-de-Rico-30-Receitas.pdf' },
 };
 
@@ -51,7 +51,7 @@ export default async function handler(req, res) {
       }
 
       const cliente = JSON.parse(data.result);
-      if (!cliente[produto]) {
+      if (!cliente[produto] && !(produto === 'leg' && cliente.base)) {
         return res.status(403).json({ error: 'Este produto não está liberado para este email' });
       }
     } catch (err) {

@@ -43,7 +43,7 @@ export default async function handler(req, res) {
     const permissions = {
       base: !!cliente.base,
       limp: !!cliente.limp,
-      leg: !!cliente.leg,
+      leg: !!(cliente.base || cliente.leg),
       form: !!cliente.form,
       perf: !!cliente.perf,
     };
